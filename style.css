@@ -1,0 +1,120 @@
+:root {
+    --sunset-orange: #ff5e62;
+    --sunset-yellow: #ff9966;
+    --deep-blue: #004c8c;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #ff5e62, #ff9966, #ffcc33);
+    height: 100vh;
+    color: white;
+}
+
+/* Sun Animation */
+.sun {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, #fff700, #ffcc00);
+    border-radius: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 15%;
+    box-shadow: 0 0 50px #ffcc00;
+    animation: sunset 10s infinite alternate ease-in-out;
+}
+
+@keyframes sunset {
+    from { top: 15%; }
+    to { top: 40%; }
+}
+
+/* Wave Animation */
+.ocean {
+    height: 35%;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: var(--deep-blue);
+}
+
+.wave {
+    background: url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/85486/wave.svg') repeat-x;
+    position: absolute;
+    top: -198px;
+    width: 6400px;
+    height: 198px;
+    animation: wave 7s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+    opacity: 0.6;
+}
+
+.wave:nth-of-type(2) {
+    top: -170px;
+    animation: wave 7s cubic-bezier(0.36, 0.45, 0.63, 0.53) -.125s infinite;
+    opacity: 0.4;
+}
+
+@keyframes wave {
+    0% { margin-left: 0; }
+    100% { margin-left: -1600px; }
+}
+
+/* UI Layout */
+.container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 30px;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 550px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.skill-section {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.skill-tag {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.skill-tag:hover {
+    background: white;
+    color: var(--sunset-orange);
+    transform: translateY(-3px);
+}
